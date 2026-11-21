@@ -100,6 +100,14 @@ Unit tests run on the unminified `ci` variant, and no pipeline installs an APK, 
 
 It needs no device, so it runs in the release pipeline as part of the build. To run it by hand: `./gradlew :app:minifyReleaseWithR8`. When it fails, add a keep rule to `app/proguard-rules.pro` and say why. A new kind of by-name lookup needs a new check in the script.
 
+## Keeping A Fork In Step With Upstream
+
+A fork merges upstream `main` rather than rebasing onto it, so its pushed history stays put.
+[`scripts/sync-upstream.sh`](../../scripts/sync-upstream.sh) adds the `upstream` remote when
+missing, fast-forwards the local `main` to `upstream/main`, merges it into the branch given
+(the current one by default) and updates the submodules. It pushes nothing. When upstream has
+raised the Room version, the fork's own migration is renumbered after upstream's.
+
 ## Hilt And KSP
 
 The local app uses Hilt in the `:app` module:
