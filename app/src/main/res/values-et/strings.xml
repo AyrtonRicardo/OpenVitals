@@ -25,6 +25,7 @@
     <string name="cd_move_section_up">Liiguta jaotis üles</string>
     <string name="cd_move_section_down">Liiguta jaotis alla</string>
     <string name="cd_remove_widget">Eemalda vidin</string>
+    <string name="cd_resize_widget">Muuda vidina suurust</string>
     <string name="cd_decrease_recording_dashboard_widget_size">Vähenda vidina suurust</string>
     <string name="cd_increase_recording_dashboard_widget_size">Suurenda vidina suurust</string>
     <string name="cd_exit_recording_focus_mode">Välju fookusrežiimist</string>
@@ -81,6 +82,7 @@
     <string name="home_metric_widget_not_configured">Vali näitaja</string>
     <string name="home_quick_beverage_widget_description">Kiirjook</string>
     <string name="home_quick_beverage_one_tap_widget_description">Kiirjook 1x1</string>
+    <string name="home_start_activity_widget_description">Alusta tegevust ühe puudutusega</string>
     <string name="home_quick_beverage_widget_config_title">Vali jook</string>
     <string name="home_quick_beverage_widget_config_prompt">Vali vidina jaoks jook:</string>
     <string name="home_quick_beverage_widget_no_drinks">Jooke ei ole saadaval.</string>
@@ -926,6 +928,17 @@
     <string name="message_cycle_browse">Vaata ja pane kirja oma tsükkel, sümptomid ja hinnangud.</string>
     <string name="dashboard_add_widgets">Lisa vidinaid</string>
     <string name="dashboard_all_widgets_added">Kõik vidinad on juba kokkuvõttes.</string>
+    <string name="dashboard_widget_size_title">Vidina suurus</string>
+    <string name="dashboard_widget_size_small">Väike</string>
+    <string name="dashboard_widget_size_tall">Kõrge</string>
+    <string name="dashboard_widget_size_wide">Lai</string>
+    <string name="dashboard_widget_size_large">Suur</string>
+    <string name="dashboard_to_goal">%1$s eesmärgini</string>
+    <string name="dashboard_goal_reached">Eesmärk täidetud</string>
+    <string name="dashboard_time_range">%1$s – %2$s</string>
+    <string name="cd_dashboard_steps_day_chart">Sammud päeva jooksul</string>
+    <string name="cd_dashboard_hydration_week_chart">Joogid viimase 7 päeva jooksul</string>
+    <string name="cd_dashboard_sleep_stages_chart">Unefaasid öö jooksul</string>
     <string name="dashboard_action_log">Logi</string>
     <string name="dashboard_action_start_workout">Alusta treeningut</string>
     <string name="dashboard_activities_today">Treeningud</string>
@@ -1758,6 +1771,7 @@
     <string name="crash_report_fallback_copy">Kopeeri raport</string>
     <string name="crash_report_fallback_save">Salvesta tekstifail</string>
     <string name="crash_report_fallback_copied">Raport kopeeritud.</string>
+    <string name="report_copy_failed">Raportit ei õnnestunud kopeerida. Salvesta või jaga seda hoopis.</string>
     <string name="crash_report_fallback_saved">Raport salvestatud.</string>
     <string name="crash_report_fallback_save_failed">Raportit ei õnnestunud salvestada.</string>
     <string name="crash_report_fallback_save_unavailable">Failisalvestajat ei leitud. Raport kopeeritud.</string>
@@ -2388,6 +2402,8 @@
     <string name="caffeine_pref_minutes_suffix">min</string>
     <string name="caffeine_pref_milligrams_suffix">mg</string>
     <string name="caffeine_pref_effective_half_life">Efektiivne poolestusaeg %1$d min</string>
+    <string name="caffeine_pref_effective_half_life_capped">Efektiivne poolestusaeg %1$d min, ülempiir: muud tegurid ei muuda midagi</string>
+    <string name="caffeine_pref_effective_sleep_threshold">Efektiivne unelävi %1$d mg, kofeiinitundlikkuse ja kofeiiniharjumusega</string>
     <string name="settings_metabolism_title">Ainevahetus</string>
     <string name="settings_metabolism_body">Kuidas sinu keha kofeiini eemaldab. Need on faktid sinu kohta, seega hoitakse neid siin, mitte kofeiiniseadete juures.</string>
     <string name="settings_metabolism_sleep_sensitivity">Kofeiinitundlikkus</string>
@@ -2617,6 +2633,7 @@
     <string name="settings_csv_import_diagnostic_line">%1$s: %2$d</string>
     <string name="settings_csv_import_reason_missing_timestamp">Kuupäev ja kellaaeg puuduvad</string>
     <string name="settings_csv_import_reason_unparsable_timestamp">Kuupäevast ei saadud aru</string>
+    <string name="settings_csv_import_reason_timestamp_in_future">Aeg on hilisem kui praegu; kontrolli kuupäevavormingut</string>
     <string name="settings_csv_import_reason_wrong_field_count">Liiga vähe veerge</string>
     <string name="settings_csv_import_reason_unparsable_number">Väärtus ei ole arv</string>
     <string name="settings_csv_import_reason_out_of_range">Väärtus väljaspool usutavat vahemikku</string>
@@ -3781,6 +3798,7 @@
     <string name="openwatch_capability_profile">Jagada kehaprofiili mõlemas suunas</string>
     <string name="openwatch_capability_recording">Hoida kell salvestamise ajal saatmas</string>
     <string name="openwatch_capability_live">Kasutada salvestamise ajal kella pulssi</string>
+    <string name="openwatch_capability_settings">Jagada päevast vedelikueesmärki ja ühikuid</string>
     <string name="openwatch_just_now">just praegu</string>
     <string name="body_profile_openwatch_synced">Sünkroonis OpenWatchiga</string>
     <string name="body_profile_openwatch_synced_updated">Sünkroonis OpenWatchiga · uuendatud %1$s</string>
@@ -3852,6 +3870,29 @@
     <string name="data_sharing_permission_cycle_description">lugeda sinu tsükliandmeid OpenVitalsist</string>
     <string name="data_sharing_permission_sexual_activity_label">OpenVitalsi seksuaalse aktiivsuse andmed</string>
     <string name="data_sharing_permission_sexual_activity_description">lugeda sinu seksuaalse aktiivsuse andmeid OpenVitalsist</string>
+
+    <!-- A workout a watch records for OpenVitals through OpenWatch -->
+    <string name="watch_workout_switch_title">Salvesta seadmes %1$s</string>
+    <string name="watch_workout_switch_body">Kell salvestab selle treeningu, GPS-iga, kui see on olemas, ja OpenWatch salvestab selle Health Connectisse. See rakendus ainult juhib seda.</string>
+    <string name="watch_workout_running_hint">Kell jätkab salvestamist ka siis, kui sa selle rakenduse sulged. Peata või lõpeta siin või kellas.</string>
+    <string name="watch_workout_phase_starting">Kellas käivitamine…</string>
+    <string name="watch_workout_phase_recording">Kellas salvestamine</string>
+    <string name="watch_workout_phase_paused">Peatatud</string>
+    <string name="watch_workout_phase_stopped">Lõpetatud. OpenWatch salvestab selle Health Connectisse.</string>
+    <string name="watch_workout_stopped_on_watch">Kellas lõpetatud. OpenWatch salvestab selle Health Connectisse.</string>
+    <string name="watch_workout_stopped_by_host">OpenWatch lõpetas selle treeningu.</string>
+    <string name="watch_workout_failed">Kell ei saanud seda treeningut salvestada.</string>
+    <string name="watch_workout_failed_busy">Kell salvestab juba treeningut või on selles rakenduses liiga palju avatud.</string>
+    <string name="watch_workout_failed_not_connected">Kell pole ühendatud. Too see lähemale ja proovi uuesti.</string>
+    <string name="watch_workout_failed_no_device">OpenWatchil pole kella, mis selle treeningu salvestaks.</string>
+    <string name="watch_workout_failed_unsupported">See kell ei saa seda tüüpi treeningut teise rakenduse jaoks veel salvestada.</string>
+    <string name="watch_workout_failed_no_gps">Kellal pole selle treeningu jaoks GPS-i.</string>
+    <string name="watch_workout_summary_title">Kokkuvõte</string>
+    <string name="watch_workout_zone">Tsoon %1$d: %2$s</string>
+    <string name="watch_workout_trimp">Treeningkoormus (TRIMP): %1$s</string>
+    <string name="watch_workout_hrr_1">Pulsi taastumine 1 minuti järel: %1$d bpm</string>
+    <string name="watch_workout_hrr_2">Pulsi taastumine 2 minuti järel: %1$d bpm</string>
+    <string name="watch_workout_done">Valmis</string>
     <string name="metric_circumferences">Ümbermõõdud</string>
     <string name="circumference_site_waist">Talje</string>
     <string name="circumference_site_hips">Puusad</string>

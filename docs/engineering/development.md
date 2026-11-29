@@ -52,7 +52,8 @@ greater-than-70% coverage per locale, placeholder safety, plural shape, and
 `translatable="false"` handling. `verifyCi` includes it, so Weblate pull requests
 must keep locale files more than 70% translated and placeholders intact.
 
-Current state: `verifyTranslations` passes and every locale file is at 100%.
+Current state: `verifyTranslations` passes; every offered locale is at 100%
+except Greek (84% at 2.18.0), and Arabic and Hebrew are under the threshold.
 A locale under the threshold only prints a note — the coverage floor decides
 whether a language is *offered* in the picker, not whether its file may exist,
 so a translator's first commit does not break CI. Galician looked like this
@@ -113,7 +114,7 @@ AGP 9 built-in Kotlin currently requires `android.disallowKotlinSourceSets=false
 
 ## Docs and the Wiki
 
-The [wiki](https://github.com/Hale-MTU/OpenVitals/wiki) is a mirror of the repository's Markdown, rebuilt by `.github/workflows/wiki.yml` on every push to `main` that touches a `.md` file: `README.md` is Home, every other root Markdown file and every file under `docs/` is one page, named after its first heading, with a sidebar by `docs/` folder (each folder's `README.md` first, release notes newest first). Edit the files here, never the wiki: the next run overwrites it. The published site at docs.hale.ngo is separate and unchanged.
+The [wiki](https://github.com/Hale-MTU/OpenVitals/wiki) is a mirror of the repository's Markdown, rebuilt by `.github/workflows/wiki.yml` on every push to `main` that touches a `.md` file: `README.md` is Home, every other root Markdown file and every file under `docs/` is one page, named after its first heading, with a sidebar by `docs/` folder (each folder's `README.md` first, release notes newest first). Edit the files here, never the wiki: the next run overwrites it. The published site at hale.ngo/docs is separate and unchanged.
 
 `scripts/sync-wiki.py` rewrites each relative link to the page it points at, or to the file on GitHub for anything that is not a page. Its `--check` mode is the verify gate's `docs-links` job and fails on a relative link to a file that does not exist. To see the pages locally:
 

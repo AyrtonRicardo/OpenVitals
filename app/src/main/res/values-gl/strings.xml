@@ -25,6 +25,7 @@
     <string name="cd_move_section_up">Mover a sección arriba</string>
     <string name="cd_move_section_down">Mover a sección abaixo</string>
     <string name="cd_remove_widget">Retirar widget</string>
+    <string name="cd_resize_widget">Cambiar o tamaño do widget</string>
     <string name="cd_decrease_recording_dashboard_widget_size">Facer máis pequeno o widget</string>
     <string name="cd_increase_recording_dashboard_widget_size">Facer máis grande o widget</string>
     <string name="cd_exit_recording_focus_mode">Saír do modo de foco</string>
@@ -82,6 +83,7 @@
     <string name="cd_toggle_session_notes">Mostrar ou agochar as notas da sesión</string>
     <string name="home_quick_beverage_widget_description">Bebida rápida</string>
     <string name="home_quick_beverage_one_tap_widget_description">Bebida rápida 1x1</string>
+    <string name="home_start_activity_widget_description">Inicia unha actividade cun toque</string>
     <string name="home_quick_beverage_widget_config_title">Escolle a bebida</string>
     <string name="home_quick_beverage_widget_config_prompt">Escolle a bebida para o widget:</string>
     <string name="home_quick_beverage_widget_no_drinks">Non hai bebidas dispoñibles.</string>
@@ -1288,6 +1290,17 @@
     <string name="message_cycle_browse">Ve e rexistra o teu ciclo, os síntomas e as estimacións.</string>
     <string name="dashboard_add_widgets">Engadir widgets</string>
     <string name="dashboard_all_widgets_added">Todos os widgets xa están no resumo.</string>
+    <string name="dashboard_widget_size_title">Tamaño do widget</string>
+    <string name="dashboard_widget_size_small">Pequeno</string>
+    <string name="dashboard_widget_size_tall">Alto</string>
+    <string name="dashboard_widget_size_wide">Ancho</string>
+    <string name="dashboard_widget_size_large">Grande</string>
+    <string name="dashboard_to_goal">%1$s para o obxectivo</string>
+    <string name="dashboard_goal_reached">Obxectivo cumprido</string>
+    <string name="dashboard_time_range">%1$s – %2$s</string>
+    <string name="cd_dashboard_steps_day_chart">Pasos ao longo do día</string>
+    <string name="cd_dashboard_hydration_week_chart">Bebidas dos últimos 7 días</string>
+    <string name="cd_dashboard_sleep_stages_chart">Fases do sono ao longo da noite</string>
     <string name="dashboard_action_log">Rexistrar</string>
     <string name="dashboard_action_start_workout">Comezar adestramento</string>
     <string name="dashboard_activities_today">Actividades</string>
@@ -2254,6 +2267,8 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="caffeine_pref_minutes_suffix">min</string>
     <string name="caffeine_pref_milligrams_suffix">mg</string>
     <string name="caffeine_pref_effective_half_life">Vida media efectiva %1$d min</string>
+    <string name="caffeine_pref_effective_half_life_capped">Vida media efectiva %1$d min, o límite superior: outros factores non cambian nada</string>
+    <string name="caffeine_pref_effective_sleep_threshold">Limiar de sono efectivo %1$d mg, coa sensibilidade e a habituación á cafeína</string>
     <string name="settings_metabolism_title">Metabolismo</string>
     <string name="settings_metabolism_body">Como elimina o teu corpo a cafeína. Son datos sobre ti, así que gárdanse aquí e non cos axustes de cafeína.</string>
     <string name="settings_metabolism_sleep_sensitivity">Sensibilidade á cafeína</string>
@@ -2571,6 +2586,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="settings_csv_import_diagnostic_line">%1$s: %2$d</string>
     <string name="settings_csv_import_reason_missing_timestamp">Sen data e hora</string>
     <string name="settings_csv_import_reason_unparsable_timestamp">Data non recoñecida</string>
+    <string name="settings_csv_import_reason_timestamp_in_future">A hora é posterior a agora; revisa o formato de data</string>
     <string name="settings_csv_import_reason_wrong_field_count">Moi poucas columnas</string>
     <string name="settings_csv_import_reason_unparsable_number">O valor non é un número</string>
     <string name="settings_csv_import_reason_out_of_range">Valor fóra dun rango plausible</string>
@@ -2641,6 +2657,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="crash_report_fallback_copy">Copiar informe</string>
     <string name="crash_report_fallback_save">Gardar ficheiro de texto</string>
     <string name="crash_report_fallback_copied">Informe copiado.</string>
+    <string name="report_copy_failed">Non se puido copiar o informe. Gárdao ou compárteo.</string>
     <string name="crash_report_fallback_saved">Informe gardado.</string>
     <string name="crash_report_fallback_save_failed">Non se puido gardar o informe.</string>
     <string name="crash_report_fallback_save_unavailable">Non se atopou ningún gardador de ficheiros. Informe copiado.</string>
@@ -3852,6 +3869,7 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="openwatch_capability_profile">Compartir o teu perfil corporal nos dous sentidos</string>
     <string name="openwatch_capability_recording">Manter o reloxo transmitindo mentres gravas</string>
     <string name="openwatch_capability_live">Usar a frecuencia cardíaca do reloxo mentres gravas</string>
+    <string name="openwatch_capability_settings">Compartir o teu obxectivo diario de hidratación e as túas unidades</string>
     <string name="openwatch_just_now">agora mesmo</string>
     <string name="body_profile_openwatch_synced">Sincronizado con OpenWatch</string>
     <string name="body_profile_openwatch_synced_updated">Sincronizado con OpenWatch · actualizado %1$s</string>
@@ -3923,6 +3941,29 @@ Se Acceder a rutas de exercicio non aparece no diálogo de acceso, abre os axust
     <string name="data_sharing_permission_cycle_description">lea os teus datos do ciclo de OpenVitals</string>
     <string name="data_sharing_permission_sexual_activity_label">Datos de actividade sexual de OpenVitals</string>
     <string name="data_sharing_permission_sexual_activity_description">lea os teus datos de actividade sexual de OpenVitals</string>
+
+    <!-- A workout a watch records for OpenVitals through OpenWatch -->
+    <string name="watch_workout_switch_title">Gravar en %1$s</string>
+    <string name="watch_workout_switch_body">O reloxo grava este adestramento, con GPS se o ten, e OpenWatch gárdao en Health Connect. Esta app só o controla.</string>
+    <string name="watch_workout_running_hint">O reloxo segue gravando se pechas esta app. Pausa ou remata aquí ou no reloxo.</string>
+    <string name="watch_workout_phase_starting">Iniciando no teu reloxo…</string>
+    <string name="watch_workout_phase_recording">Gravando no teu reloxo</string>
+    <string name="watch_workout_phase_paused">En pausa</string>
+    <string name="watch_workout_phase_stopped">Rematado. OpenWatch gárdao en Health Connect.</string>
+    <string name="watch_workout_stopped_on_watch">Rematado no teu reloxo. OpenWatch gárdao en Health Connect.</string>
+    <string name="watch_workout_stopped_by_host">OpenWatch rematou este adestramento.</string>
+    <string name="watch_workout_failed">O reloxo non puido gravar este adestramento.</string>
+    <string name="watch_workout_failed_busy">O reloxo xa está gravando un adestramento, ou esta app ten demasiados abertos.</string>
+    <string name="watch_workout_failed_not_connected">O reloxo non está conectado. Achégao e téntao de novo.</string>
+    <string name="watch_workout_failed_no_device">OpenWatch non ten ningún reloxo para gravar este adestramento.</string>
+    <string name="watch_workout_failed_unsupported">Este reloxo aínda non pode gravar este tipo de adestramento para outra app.</string>
+    <string name="watch_workout_failed_no_gps">O reloxo non ten GPS para este adestramento.</string>
+    <string name="watch_workout_summary_title">Resumo</string>
+    <string name="watch_workout_zone">Zona %1$d: %2$s</string>
+    <string name="watch_workout_trimp">Carga de adestramento (TRIMP): %1$s</string>
+    <string name="watch_workout_hrr_1">Recuperación da frecuencia cardíaca tras 1 minuto: %1$d ppm</string>
+    <string name="watch_workout_hrr_2">Recuperación da frecuencia cardíaca tras 2 minutos: %1$d ppm</string>
+    <string name="watch_workout_done">Feito</string>
     <string name="metric_circumferences">Perímetros</string>
     <string name="circumference_site_waist">Cintura</string>
     <string name="circumference_site_hips">Cadeiras</string>

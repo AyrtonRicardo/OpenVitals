@@ -26,6 +26,7 @@
     <string name="cd_move_section_up">Move section up</string>
     <string name="cd_move_section_down">Move section down</string>
     <string name="cd_remove_widget">Remove widget</string>
+    <string name="cd_resize_widget">Change widget size</string>
     <string name="cd_decrease_recording_dashboard_widget_size">Make widget smaller</string>
     <string name="cd_increase_recording_dashboard_widget_size">Make widget larger</string>
     <string name="cd_exit_recording_focus_mode">Exit focus mode</string>
@@ -109,6 +110,7 @@
     <string name="home_metric_widget_not_configured">Select a metric</string>
     <string name="home_quick_beverage_widget_description">Quick beverage</string>
     <string name="home_quick_beverage_one_tap_widget_description">Quick beverage 1x1</string>
+    <string name="home_start_activity_widget_description">Start an activity in one tap</string>
     <string name="home_quick_beverage_widget_config_title">Choose beverage</string>
     <string name="home_quick_beverage_widget_config_prompt">Choose the beverage for the widget:</string>
     <string name="home_quick_beverage_widget_no_drinks">No beverages available.</string>
@@ -1366,6 +1368,17 @@
     <string name="message_cycle_browse">View and log your cycle, symptoms and estimates.</string>
     <string name="dashboard_add_widgets">Add widgets</string>
     <string name="dashboard_all_widgets_added">All widgets are already on the summary.</string>
+    <string name="dashboard_widget_size_title">Widget size</string>
+    <string name="dashboard_widget_size_small">Small</string>
+    <string name="dashboard_widget_size_tall">Tall</string>
+    <string name="dashboard_widget_size_wide">Wide</string>
+    <string name="dashboard_widget_size_large">Large</string>
+    <string name="dashboard_to_goal">%1$s to goal</string>
+    <string name="dashboard_goal_reached">Goal reached</string>
+    <string name="dashboard_time_range">%1$s – %2$s</string>
+    <string name="cd_dashboard_steps_day_chart">Steps through the day</string>
+    <string name="cd_dashboard_hydration_week_chart">Beverages over the last 7 days</string>
+    <string name="cd_dashboard_sleep_stages_chart">Sleep stages through the night</string>
     <string name="dashboard_action_log">Log</string>
     <string name="dashboard_action_start_workout">Start workout</string>
     <string name="dashboard_activities_today">Activities</string>
@@ -2605,6 +2618,7 @@
     <string name="settings_csv_import_diagnostic_line">%1$s: %2$d</string>
     <string name="settings_csv_import_reason_missing_timestamp">No date and time</string>
     <string name="settings_csv_import_reason_unparsable_timestamp">Date not understood</string>
+    <string name="settings_csv_import_reason_timestamp_in_future">The time is later than now; check the date format</string>
     <string name="settings_csv_import_reason_wrong_field_count">Too few columns</string>
     <string name="settings_csv_import_reason_unparsable_number">Value not a number</string>
     <string name="settings_csv_import_reason_out_of_range">Value outside a plausible range</string>
@@ -2649,7 +2663,7 @@
     <string name="settings_offline_maps_import_notification_text_with_percent">%1$s • %2$d%%.</string>
     <string name="settings_offline_maps_help_prompt">Do you want to learn how to add offline maps? Go to:</string>
     <string name="settings_offline_maps_help_link">Open offline maps guide</string>
-    <string name="settings_offline_maps_help_url" translatable="false">https://docs.hale.ngo/openvitals/how-to/offline-maps/</string>
+    <string name="settings_offline_maps_help_url" translatable="false">https://hale.ngo/docs/openvitals/how-to/offline-maps/</string>
     <string name="settings_elevation_title">Elevation correction</string>
     <string name="settings_elevation_body">Replace the altitude in imported GPX, TCX, KML and FIT files, in watch activities, and in activities recorded on this phone with values from elevation tiles stored here.</string>
     <string name="settings_elevation_toggle_title">Correct altitude from tiles</string>
@@ -2664,7 +2678,7 @@
     <string name="settings_elevation_tile_import_error">Tile import failed: %1$s</string>
     <string name="settings_elevation_help_prompt">Do you want to learn where to get elevation tiles? Go to:</string>
     <string name="settings_elevation_help_link">Open elevation tiles guide</string>
-    <string name="settings_elevation_help_url" translatable="false">https://docs.hale.ngo/openvitals/how-to/elevation-tiles/</string>
+    <string name="settings_elevation_help_url" translatable="false">https://hale.ngo/docs/openvitals/how-to/elevation-tiles/</string>
     <string name="section_support">Support</string>
     <string name="settings_support_title">Support OpenVitals</string>
     <string name="settings_support_body">Report bugs, join community support discussions, or help fund ongoing development.</string>
@@ -2679,6 +2693,7 @@
     <string name="crash_report_fallback_copy">Copy report</string>
     <string name="crash_report_fallback_save">Save text file</string>
     <string name="crash_report_fallback_copied">Report copied.</string>
+    <string name="report_copy_failed">Couldn\'t copy the report. Save or share it instead.</string>
     <string name="crash_report_fallback_saved">Report saved.</string>
     <string name="crash_report_fallback_save_failed">Could not save report.</string>
     <string name="crash_report_fallback_save_unavailable">No file saver found. Report copied.</string>
@@ -3844,6 +3859,7 @@
     <string name="openwatch_capability_profile">Share your body profile, both ways</string>
     <string name="openwatch_capability_recording">Keep your watch streaming while you record</string>
     <string name="openwatch_capability_live">Use your watch\'s heart rate while you record</string>
+    <string name="openwatch_capability_settings">Share your daily hydration goal and your units</string>
     <string name="openwatch_just_now">just now</string>
     <string name="body_profile_openwatch_synced">Kept in sync with OpenWatch</string>
     <string name="body_profile_openwatch_synced_updated">Kept in sync with OpenWatch · updated %1$s</string>
@@ -3915,6 +3931,29 @@
     <string name="data_sharing_permission_cycle_description">read your cycle data from OpenVitals</string>
     <string name="data_sharing_permission_sexual_activity_label">OpenVitals sexual activity data</string>
     <string name="data_sharing_permission_sexual_activity_description">read your sexual activity data from OpenVitals</string>
+
+    <!-- A workout a watch records for OpenVitals through OpenWatch -->
+    <string name="watch_workout_switch_title">Record on %1$s</string>
+    <string name="watch_workout_switch_body">The watch records this workout, with GPS where it has one, and OpenWatch saves it to Health Connect. This app only controls it.</string>
+    <string name="watch_workout_running_hint">The watch keeps recording if you close this app. Pause or finish here or on the watch.</string>
+    <string name="watch_workout_phase_starting">Starting on your watch…</string>
+    <string name="watch_workout_phase_recording">Recording on your watch</string>
+    <string name="watch_workout_phase_paused">Paused</string>
+    <string name="watch_workout_phase_stopped">Finished. OpenWatch saves it to Health Connect.</string>
+    <string name="watch_workout_stopped_on_watch">Finished on your watch. OpenWatch saves it to Health Connect.</string>
+    <string name="watch_workout_stopped_by_host">OpenWatch ended this workout.</string>
+    <string name="watch_workout_failed">The watch could not record this workout.</string>
+    <string name="watch_workout_failed_busy">The watch is already recording a workout, or this app has too many open.</string>
+    <string name="watch_workout_failed_not_connected">The watch is not connected. Bring it close and try again.</string>
+    <string name="watch_workout_failed_no_device">OpenWatch has no watch to record this workout.</string>
+    <string name="watch_workout_failed_unsupported">This watch cannot record this kind of workout for another app yet.</string>
+    <string name="watch_workout_failed_no_gps">The watch has no GPS for this workout.</string>
+    <string name="watch_workout_summary_title">Summary</string>
+    <string name="watch_workout_zone">Zone %1$d: %2$s</string>
+    <string name="watch_workout_trimp">Training load (TRIMP): %1$s</string>
+    <string name="watch_workout_hrr_1">Heart rate recovery after 1 minute: %1$d bpm</string>
+    <string name="watch_workout_hrr_2">Heart rate recovery after 2 minutes: %1$d bpm</string>
+    <string name="watch_workout_done">Done</string>
     <string name="metric_circumferences">Circumferences</string>
     <string name="circumference_site_waist">Waist</string>
     <string name="circumference_site_hips">Hips</string>

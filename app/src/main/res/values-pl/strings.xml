@@ -20,6 +20,7 @@
     <string name="cd_move_section_up">Przenieś sekcję w górę</string>
     <string name="cd_move_section_down">Przenieś sekcję w dół</string>
     <string name="cd_remove_widget">Usuń widżet</string>
+    <string name="cd_resize_widget">Zmień rozmiar widżetu</string>
     <string name="cd_decrease_recording_dashboard_widget_size">Zmniejsz widżet</string>
     <string name="cd_increase_recording_dashboard_widget_size">Powiększ widżet</string>
     <string name="cd_exit_recording_focus_mode">Wyjdź z trybu uwagi</string>
@@ -76,6 +77,7 @@
     <string name="home_metric_widget_not_configured">Wybierz wskaźnik</string>
     <string name="home_quick_beverage_widget_description">Napój na szybko</string>
     <string name="home_quick_beverage_one_tap_widget_description">Napój na szybko 1x1</string>
+    <string name="home_start_activity_widget_description">Rozpocznij aktywność jednym dotknięciem</string>
     <string name="home_quick_beverage_widget_config_title">Wybierz napój</string>
     <string name="home_quick_beverage_widget_config_prompt">Wybierz napój dla widżetu:</string>
     <string name="home_quick_beverage_widget_no_drinks">Brak dostępnych napoi.</string>
@@ -1355,6 +1357,17 @@
     <string name="message_cycle_browse">Wyświetlaj i zapisuj swój cykl, objawy i oszacowania.</string>
     <string name="dashboard_add_widgets">Dodaj widżety</string>
     <string name="dashboard_all_widgets_added">Wszystkie widżety są już w podsumowaniu.</string>
+    <string name="dashboard_widget_size_title">Rozmiar widżetu</string>
+    <string name="dashboard_widget_size_small">Mały</string>
+    <string name="dashboard_widget_size_tall">Wysoki</string>
+    <string name="dashboard_widget_size_wide">Szeroki</string>
+    <string name="dashboard_widget_size_large">Duży</string>
+    <string name="dashboard_to_goal">%1$s do celu</string>
+    <string name="dashboard_goal_reached">Cel osiągnięty</string>
+    <string name="dashboard_time_range">%1$s – %2$s</string>
+    <string name="cd_dashboard_steps_day_chart">Kroki w ciągu dnia</string>
+    <string name="cd_dashboard_hydration_week_chart">Napoje z ostatnich 7 dni</string>
+    <string name="cd_dashboard_sleep_stages_chart">Fazy snu w ciągu nocy</string>
     <string name="dashboard_action_log">Zapisz</string>
     <string name="dashboard_action_start_workout">Rozpocznij trening</string>
     <string name="dashboard_delete_activity_title">Usunąć aktywność?</string>
@@ -2260,6 +2273,8 @@
     <string name="caffeine_pref_minutes_suffix">min</string>
     <string name="caffeine_pref_milligrams_suffix">mg</string>
     <string name="caffeine_pref_effective_half_life">Efektywny okres półtrwania %1$d min</string>
+    <string name="caffeine_pref_effective_half_life_capped">Efektywny okres półtrwania %1$d min, górna granica: kolejne czynniki niczego nie zmieniają</string>
+    <string name="caffeine_pref_effective_sleep_threshold">Efektywny próg snu %1$d mg, z uwzględnieniem wrażliwości na kofeinę i przyzwyczajenia do niej</string>
     <string name="settings_metabolism_title">Metabolizm</string>
     <string name="settings_metabolism_body">Jak Twój organizm usuwa kofeinę. To fakty o Tobie, więc są tutaj, a nie w ustawieniach kofeiny.</string>
     <string name="settings_metabolism_sleep_sensitivity">Wrażliwość na kofeinę</string>
@@ -2606,6 +2621,7 @@
     <string name="settings_csv_import_diagnostic_line">%1$s: %2$d</string>
     <string name="settings_csv_import_reason_missing_timestamp">Brak daty i godziny</string>
     <string name="settings_csv_import_reason_unparsable_timestamp">Nierozpoznana data</string>
+    <string name="settings_csv_import_reason_timestamp_in_future">Czas jest późniejszy niż teraz; sprawdź format daty</string>
     <string name="settings_csv_import_reason_wrong_field_count">Za mało kolumn</string>
     <string name="settings_csv_import_reason_unparsable_number">Wartość nie jest liczbą</string>
     <string name="settings_csv_import_reason_out_of_range">Wartość poza wiarygodnym zakresem</string>
@@ -2676,6 +2692,7 @@
     <string name="crash_report_fallback_copy">Kopiuj raport</string>
     <string name="crash_report_fallback_save">Zapisz plik tekstowy</string>
     <string name="crash_report_fallback_copied">Raport skopiowany.</string>
+    <string name="report_copy_failed">Nie można skopiować raportu. Zapisz go lub udostępnij.</string>
     <string name="crash_report_fallback_saved">Raport zapisany.</string>
     <string name="crash_report_fallback_save_failed">Nie udało się zapisać raportu.</string>
     <string name="crash_report_fallback_save_unavailable">Nie znaleziono aplikacji do zapisu plików. Raport skopiowany.</string>
@@ -3847,6 +3864,7 @@
     <string name="openwatch_capability_profile">Udostępniać profil ciała w obie strony</string>
     <string name="openwatch_capability_recording">Utrzymywać nadawanie zegarka podczas nagrywania</string>
     <string name="openwatch_capability_live">Używać tętna z zegarka podczas nagrywania</string>
+    <string name="openwatch_capability_settings">Udostępniać dzienny cel nawodnienia i jednostki</string>
     <string name="openwatch_just_now">przed chwilą</string>
     <string name="body_profile_openwatch_synced">Synchronizowane z OpenWatch</string>
     <string name="body_profile_openwatch_synced_updated">Synchronizowane z OpenWatch · zaktualizowano %1$s</string>
@@ -3918,6 +3936,29 @@
     <string name="data_sharing_permission_cycle_description">odczyt Twoich danych o cyklu z OpenVitals</string>
     <string name="data_sharing_permission_sexual_activity_label">Dane o aktywności seksualnej z OpenVitals</string>
     <string name="data_sharing_permission_sexual_activity_description">odczyt Twoich danych o aktywności seksualnej z OpenVitals</string>
+
+    <!-- A workout a watch records for OpenVitals through OpenWatch -->
+    <string name="watch_workout_switch_title">Rejestruj na %1$s</string>
+    <string name="watch_workout_switch_body">Zegarek rejestruje ten trening, z GPS, jeśli go ma, a OpenWatch zapisuje go w Health Connect. Ta aplikacja tylko nim steruje.</string>
+    <string name="watch_workout_running_hint">Zegarek rejestruje dalej, jeśli zamkniesz tę aplikację. Wstrzymaj lub zakończ tutaj albo na zegarku.</string>
+    <string name="watch_workout_phase_starting">Uruchamianie na zegarku…</string>
+    <string name="watch_workout_phase_recording">Rejestrowanie na zegarku</string>
+    <string name="watch_workout_phase_paused">Wstrzymany</string>
+    <string name="watch_workout_phase_stopped">Zakończono. OpenWatch zapisuje go w Health Connect.</string>
+    <string name="watch_workout_stopped_on_watch">Zakończono na zegarku. OpenWatch zapisuje go w Health Connect.</string>
+    <string name="watch_workout_stopped_by_host">OpenWatch zakończył ten trening.</string>
+    <string name="watch_workout_failed">Zegarek nie mógł zarejestrować tego treningu.</string>
+    <string name="watch_workout_failed_busy">Zegarek już rejestruje trening albo ta aplikacja ma otwartych zbyt wiele.</string>
+    <string name="watch_workout_failed_not_connected">Zegarek nie jest połączony. Zbliż go i spróbuj ponownie.</string>
+    <string name="watch_workout_failed_no_device">OpenWatch nie ma zegarka, który zarejestrowałby ten trening.</string>
+    <string name="watch_workout_failed_unsupported">Ten zegarek nie może jeszcze rejestrować tego rodzaju treningu dla innej aplikacji.</string>
+    <string name="watch_workout_failed_no_gps">Zegarek nie ma GPS dla tego treningu.</string>
+    <string name="watch_workout_summary_title">Podsumowanie</string>
+    <string name="watch_workout_zone">Strefa %1$d: %2$s</string>
+    <string name="watch_workout_trimp">Obciążenie treningowe (TRIMP): %1$s</string>
+    <string name="watch_workout_hrr_1">Regeneracja tętna po 1 minucie: %1$d bpm</string>
+    <string name="watch_workout_hrr_2">Regeneracja tętna po 2 minutach: %1$d bpm</string>
+    <string name="watch_workout_done">Gotowe</string>
     <string name="metric_circumferences">Obwody</string>
     <string name="circumference_site_waist">Talia</string>
     <string name="circumference_site_hips">Biodra</string>

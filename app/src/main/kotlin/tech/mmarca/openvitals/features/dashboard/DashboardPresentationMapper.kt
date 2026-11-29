@@ -61,7 +61,14 @@ object DashboardPresentationMapper {
                     latestWaistCm = latestWaistCm,
                 ) ?: return@forEach
                 if (!isSupported) unsupportedIds += widgetId
-                put(widgetId, if (widgetId in degradedWidgets) widget.copy(degraded = true) else widget)
+                val detail = DashboardTileDetailMapper.detailFor(
+                    widgetId = widgetId,
+                    data = data,
+                    dailyGoals = dailyGoals,
+                    unitFormatter = unitFormatter,
+                    dateTimeFormatterProvider = dateTimeFormatterProvider,
+                )
+                put(widgetId, widget.copy(degraded = widgetId in degradedWidgets, detail = detail))
             }
         }
 
@@ -85,7 +92,6 @@ object DashboardPresentationMapper {
             id = widgetId,
             // The spec adds the translated unit; this mapper has no resources.
             value = DisplayValue(unitFormatter.count(data.steps), ""),
-            style = DashboardWidgetStyle.CIRCLE,
             progress = goalProgressModel(
                 current = data.steps.toDouble(),
                 target = dailyGoals.steps,
@@ -95,14 +101,12 @@ object DashboardPresentationMapper {
         )
         DashboardWidgetId.WEEKLY_CARDIO_LOAD -> weeklyCardioLoadWidget(
             id = widgetId,
-            style = DashboardWidgetStyle.CIRCLE,
             weeklyCardioLoad = data.weeklyCardioLoad,
             hasRecentHistory = DashboardMetric.WEEKLY_CARDIO_LOAD in data.recentHistoryMetrics,
             isLoading = isLoading,
         )
         DashboardWidgetId.CARDIO_LOAD -> weeklyCardioLoadWidget(
             id = widgetId,
-            style = DashboardWidgetStyle.PILL,
             weeklyCardioLoad = data.weeklyCardioLoad,
             hasRecentHistory = DashboardMetric.WEEKLY_CARDIO_LOAD in data.recentHistoryMetrics,
             isLoading = isLoading,
@@ -439,13 +443,11 @@ object DashboardPresentationMapper {
     private fun metricWidget(
         id: DashboardWidgetId,
         value: DisplayValue,
-        style: DashboardWidgetStyle = DashboardWidgetStyle.PILL,
         progress: DashboardWidgetProgressModel? = null,
         isLoading: Boolean,
     ): DashboardWidgetDisplayModel =
         DashboardWidgetDisplayModel(
             id = id,
-            style = style,
             value = value,
             hasValue = true,
             progress = progress,
@@ -456,7 +458,6 @@ object DashboardPresentationMapper {
         id: DashboardWidgetId,
         value: DisplayValue?,
         hasValue: Boolean = value != null,
-        style: DashboardWidgetStyle = DashboardWidgetStyle.PILL,
         progress: DashboardWidgetProgressModel? = null,
         caloriesSubtitle: CaloriesBurnedSource? = null,
         sleepScore: SleepScoreDisplay? = null,
@@ -471,7 +472,6 @@ object DashboardPresentationMapper {
     ): DashboardWidgetDisplayModel =
         DashboardWidgetDisplayModel(
             id = id,
-            style = style,
             value = value,
             hasValue = hasValue,
             progress = progress,
@@ -489,14 +489,12 @@ object DashboardPresentationMapper {
 
     private fun weeklyCardioLoadWidget(
         id: DashboardWidgetId,
-        style: DashboardWidgetStyle,
         weeklyCardioLoad: tech.mmarca.healthcalculations.model.DashboardWeeklyCardioLoad?,
         hasRecentHistory: Boolean = false,
         isLoading: Boolean,
     ): DashboardWidgetDisplayModel =
         DashboardWidgetDisplayModel(
             id = id,
-            style = style,
             weeklyCardioLoad = weeklyCardioLoad,
             hasRecentHistory = hasRecentHistory,
             isLoading = isLoading,
