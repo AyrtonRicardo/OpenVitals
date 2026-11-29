@@ -45,6 +45,8 @@ data class DashboardUiState(
     val sensorStatus: DashboardSensorStatus = DashboardSensorStatus(),
     /** The OpenWatch tile, from OpenLink; null hides it. */
     val openWatch: tech.mmarca.openvitals.openwatch.OpenWatchTileDisplay? = null,
+    /** The newest waist measurement, from Room, for the tape measurements tile. */
+    val latestWaistCm: Double? = null,
 )
 
 @Immutable
