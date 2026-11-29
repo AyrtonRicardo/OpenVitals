@@ -1065,6 +1065,34 @@ class DashboardViewModelTest {
         )
     }
 
+    @Test fun `a tile with no card does not move the section boundary the grid draws`() = runTest {
+        // No OpenWatch here, so its tile is not drawn: the grid's top section is DISTANCE, the cardio
+        // load and CALORIES_OUT. A drop from there onto a carousel tile swaps the two, as the grid shows.
+        val vm = reorderViewModel(
+            DashboardWidgetId.DISTANCE,
+            DashboardWidgetId.WEEKLY_CARDIO_LOAD,
+            DashboardWidgetId.OPENWATCH,
+            DashboardWidgetId.CALORIES_OUT,
+            DashboardWidgetId.SLEEP,
+            DashboardWidgetId.HYDRATION,
+        )
+        advanceUntilIdle()
+
+        vm.moveDashboardWidgetToTarget(DashboardWidgetId.CALORIES_OUT, DashboardWidgetId.HYDRATION)
+
+        assertEquals(
+            listOf(
+                DashboardWidgetId.DISTANCE,
+                DashboardWidgetId.WEEKLY_CARDIO_LOAD,
+                DashboardWidgetId.OPENWATCH,
+                DashboardWidgetId.HYDRATION,
+                DashboardWidgetId.SLEEP,
+                DashboardWidgetId.CALORIES_OUT,
+            ),
+            vm.uiState.value.dashboardWidgets,
+        )
+    }
+
     // reorderOntoDropTarget parity. STEPS and WEEKLY_CARDIO_LOAD fill the hero section,
     // so the remaining four widgets share one section and these are within-section drags.
     private val carouselOnlyOrder = listOf(

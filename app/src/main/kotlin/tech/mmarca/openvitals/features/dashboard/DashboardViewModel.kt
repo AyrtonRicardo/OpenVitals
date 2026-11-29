@@ -688,12 +688,14 @@ class DashboardViewModel @Inject constructor(
         DashboardLayout(order = _uiState.value.dashboardWidgets, sizes = _uiState.value.dashboardWidgetSizes)
 
     /**
-     * The same tiles the grid lays out: an unsupported metric the user never placed is in the
-     * tray, not the rows. Counting it put the section boundary one tile off the screen's.
+     * The same tiles the grid lays out: only tiles with a card (no workout, no OpenWatch tile
+     * without a watch, no medical records without the feature), and an unsupported metric the
+     * user never placed is in the tray, not the rows. Counting a tile the grid does not draw put
+     * the section boundary off the screen's.
      */
     private fun isLaidOut(widgetId: DashboardWidgetId): Boolean {
         val state = _uiState.value
-        return widgetId != DashboardWidgetId.WORKOUT &&
+        return widgetId in state.display.widgets &&
             !(widgetId in state.display.unsupportedIds && widgetId !in state.placedDashboardWidgets)
     }
 
